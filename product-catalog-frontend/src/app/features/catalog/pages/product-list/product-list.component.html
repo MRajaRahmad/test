@@ -1,0 +1,79 @@
+<div class="catalog-container">
+  <mat-progress-bar *ngIf="loadingSvc.isLoading$ | async" mode="indeterminate" class="loading-bar"></mat-progress-bar>
+
+  <div class="filter-bar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Cari Produk...</mat-label>
+      <input matInput [formControl]="searchCtrl" placeholder="Nama atau SKU...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="category-field">
+      <mat-label>Kategori</mat-label>
+      <mat-select [formControl]="categoryCtrl">
+        <mat-option [value]="null">Semua Kategori</mat-option>
+        <mat-option *ngFor="let cat of categories$ | async" [value]="cat.id">
+          {{ cat.name }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="sort-field">
+      <mat-label>Urutkan</mat-label>
+      <mat-select [formControl]="sortCtrl">
+        <mat-option value="id">ID</mat-option>
+        <mat-option value="name">Nama</mat-option>
+        <mat-option value="price">Harga</mat-option>
+        <mat-option value="stock">Stok</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-button-toggle-group [formControl]="dirCtrl" aria-label="Arah Urutan" class="dir-toggle">
+      <mat-button-toggle value="asc">
+        <mat-icon>arrow_upward</mat-icon>
+      </mat-button-toggle>
+      <mat-button-toggle value="desc">
+        <mat-icon>arrow_downward</mat-icon>
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <div class="product-grid">
+    <mat-card *ngFor="let p of products; trackBy: trackById" class="product-card" [routerLink]="['/products', p.id]">
+      <img mat-card-image [src]="p.imageUrl || 'assets/placeholder-product.png'" [alt]="p.name" class="product-image">
+      <mat-card-content class="product-info">
+        <div class="product-header">
+          <h3 class="product-name">{{ p.name }}</h3>
+          <span class="product-sku" *ngIf="p.sku">{{ p.sku }}</span>
+        </div>
+        <p class="product-category">{{ p.categoryName }}</p>
+        <div class="product-meta">
+          <p class="product-price">{{ p.price | currency:'IDR':'symbol':'1.0-0' }}</p>
+          <span class="stock-badge" [ngClass]="p.stock === 0 ? 'out' : (p.stock <= 5 ? 'critical' : 'available')">
+            Stok: {{ p.stock }}
+          </span>
+        </div>
+      </mat-card-content>
+      <mat-card-actions class="product-actions">
+        <button mat-button color="primary" [routerLink]="['/products', p.id]">DETAIL</button>
+        <ng-container *ngIf="authService.hasRole('ROLE_ADMIN')">
+          <button mat-button color="accent" [routerLink]="['/products', p.id, 'edit']" (click)="$event.stopPropagation()">EDIT</button>
+          <button mat-button color="warn" (click)="deleteProduct(p, $event)">HAPUS</button>
+        </ng-container>
+      </mat-card-actions>
+    </mat-card>
+
+    <div class="empty-state" *ngIf="products.length === 0">
+      <mat-icon class="empty-icon">sentiment_dissatisfied</mat-icon>
+      <p>Tidak ada produk ditemukan.</p>
+    </div>
+  </div>
+
+  <mat-paginator [length]="totalItems"
+                 [pageSize]="pageSize"
+                 [pageSizeOptions]="[4, 8, 12, 24]"
+                 (page)="onPageChange($event)"
+                 aria-label="Pilih Halaman"
+                 class="paginator">
+  </mat-paginator>
+</div>

@@ -1,0 +1,14 @@
+.global-loading-bar {
+  position: fixed;
+  top: 64px; /* Default height of mat-toolbar */
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.app-content {
+  padding: 32px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: calc(100vh - 64px);
+}

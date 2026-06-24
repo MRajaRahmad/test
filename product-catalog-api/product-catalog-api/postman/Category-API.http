@@ -1,0 +1,64 @@
+### 1. GET semua kategori
+GET http://localhost:8080/api/v1/categories
+Accept: application/json
+
+### 2. GET kategori aktif saja
+GET http://localhost:8080/api/v1/categories?activeOnly=true
+Accept: application/json
+
+### 3. GET search kategori
+GET http://localhost:8080/api/v1/categories?keyword=elek
+Accept: application/json
+
+### 4. GET kategori by ID
+GET http://localhost:8080/api/v1/categories/1
+Accept: application/json
+
+### 5. GET kategori tidak ada → 404
+GET http://localhost:8080/api/v1/categories/9999
+Accept: application/json
+
+### 6. POST buat kategori baru → 201
+POST http://localhost:8080/api/v1/categories
+Content-Type: application/json
+
+{
+  "name": "Olahraga",
+  "description": "Peralatan olahraga dan outdoor",
+  "imageUrl": "https://example.com/sports.jpg"
+}
+
+### 7. POST nama duplikat → 409
+POST http://localhost:8080/api/v1/categories
+Content-Type: application/json
+
+{
+  "name": "Elektronik"
+}
+
+### 8. POST validasi gagal → 400
+POST http://localhost:8080/api/v1/categories
+Content-Type: application/json
+
+{
+  "name": "A",
+  "imageUrl": "bukan-url"
+}
+
+### 9. PUT update kategori
+PUT http://localhost:8080/api/v1/categories/4
+Content-Type: application/json
+
+{
+  "name": "Olahraga & Outdoor",
+  "description": "Updated"
+}
+
+### 10. PATCH toggle aktif
+PATCH http://localhost:8080/api/v1/categories/4/toggle-active
+
+### 11. DELETE kategori baru (tidak ada produk) → OK
+DELETE http://localhost:8080/api/v1/categories/4
+
+### 12. DELETE kategori yang punya produk → 422
+DELETE http://localhost:8080/api/v1/categories/1

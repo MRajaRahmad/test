@@ -1,0 +1,5 @@
+<app-navbar></app-navbar>
+<mat-progress-bar *ngIf="loading.isLoading$ | async" mode="indeterminate" class="global-loading-bar"></mat-progress-bar>
+<main class="app-content">
+  <router-outlet></router-outlet>
+</main>

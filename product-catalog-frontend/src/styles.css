@@ -1,0 +1,141 @@
+/* Global Dark-Blue Elegant Theme */
+:root {
+  /* Colors */
+  --bg-primary: #0a0f18;
+  --bg-secondary: #121a28;
+  --bg-glass: rgba(18, 26, 40, 0.7);
+  --bg-glass-hover: rgba(26, 36, 54, 0.85);
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --accent-blue: #3b82f6;
+  --accent-blue-hover: #60a5fa;
+  --accent-blue-glow: rgba(59, 130, 246, 0.4);
+  
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.15);
+  
+  /* Status Colors */
+  --status-success-bg: rgba(16, 185, 129, 0.15);
+  --status-success-text: #34d399;
+  --status-warning-bg: rgba(245, 158, 11, 0.15);
+  --status-warning-text: #fbbf24;
+  --status-error-bg: rgba(239, 68, 68, 0.15);
+  --status-error-text: #f87171;
+}
+
+html, body { 
+  height: 100%; 
+}
+
+body { 
+  margin: 0; 
+  font-family: 'Outfit', sans-serif;
+  background: radial-gradient(circle at top right, #111a2e 0%, var(--bg-primary) 100%);
+  color: var(--text-primary);
+  background-attachment: fixed;
+}
+
+/* Typography Override */
+.mat-typography, body, p, h1, h2, h3, h4, h5, h6, span, div, label, input, button {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
+}
+
+/* Specific overrides to avoid messing up placeholder and icons */
+.mdc-text-field__input::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Material Design Overrides for Dark Theme */
+.mat-mdc-card {
+  background-color: var(--bg-glass) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--border-glass) !important;
+  color: var(--text-primary) !important;
+}
+
+.mat-mdc-card-title,
+.mat-mdc-card-subtitle {
+  color: var(--text-primary) !important;
+}
+
+/* Form Fields */
+.mat-mdc-form-field {
+  --mdc-filled-text-field-container-color: rgba(255, 255, 255, 0.03);
+  --mdc-filled-text-field-input-text-color: var(--text-primary);
+  --mdc-filled-text-field-label-text-color: var(--text-secondary);
+  --mdc-filled-text-field-hover-label-text-color: var(--accent-blue);
+  --mdc-filled-text-field-focus-label-text-color: var(--accent-blue);
+  
+  --mdc-outlined-text-field-input-text-color: var(--text-primary);
+  --mdc-outlined-text-field-label-text-color: var(--text-secondary);
+  --mdc-outlined-text-field-hover-label-text-color: var(--accent-blue);
+  --mdc-outlined-text-field-focus-label-text-color: var(--accent-blue);
+}
+
+.mat-mdc-text-field-wrapper {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid var(--border-glass) !important;
+  border-radius: 8px !important;
+}
+
+.mdc-text-field--outlined .mdc-notched-outline {
+  border-color: var(--border-glass) !important;
+}
+
+.mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline__leading, 
+.mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline__notch, 
+.mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline__trailing {
+  border-color: var(--border-light) !important;
+}
+
+.mat-mdc-form-field-focus-overlay {
+  background-color: transparent !important;
+}
+
+.mat-mdc-input-element {
+  color: var(--text-primary) !important;
+  caret-color: var(--accent-blue) !important;
+}
+
+/* Buttons */
+.mat-mdc-unelevated-button, .mat-mdc-raised-button {
+  --mdc-protected-button-container-color: var(--accent-blue);
+  --mdc-protected-button-label-text-color: #fff;
+}
+
+/* Menus & Selects */
+.mat-mdc-menu-panel, .mat-mdc-select-panel {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--border-light) !important;
+  color: var(--text-primary) !important;
+}
+.mat-mdc-menu-item, .mat-mdc-option {
+  color: var(--text-primary) !important;
+}
+.mat-mdc-menu-item .mat-icon {
+  color: var(--text-secondary) !important;
+}
+.mat-mdc-menu-item:hover, .mat-mdc-option:hover, .mat-mdc-option.mdc-list-item--selected {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+.mat-mdc-select-value-text {
+  color: var(--text-primary) !important;
+}
+.mat-mdc-select-arrow {
+  color: var(--text-secondary) !important;
+}
+
+/* Divider */
+.mat-divider {
+  border-top-color: var(--border-glass) !important;
+}
+
+/* Loading Bar */
+.mat-mdc-progress-bar {
+  --mdc-linear-progress-active-indicator-color: var(--accent-blue);
+}

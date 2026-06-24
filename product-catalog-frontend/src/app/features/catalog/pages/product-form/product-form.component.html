@@ -1,0 +1,86 @@
+<div class="form-container">
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>{{ isEditMode ? 'Edit Produk' : 'Tambah Produk' }}</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content *ngIf="isLoading" class="loading-state">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Memuat data...</p>
+    </mat-card-content>
+
+    <mat-card-content *ngIf="!isLoading">
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+        <mat-error *ngIf="serverError" class="server-error">{{ serverError }}</mat-error>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="flex-1">
+            <mat-label>Nama Produk</mat-label>
+            <input matInput formControlName="name" placeholder="Contoh: ASUS VivoBook">
+            <mat-error *ngIf="productForm.get('name')?.hasError('required')">Nama produk wajib diisi</mat-error>
+            <mat-error *ngIf="productForm.get('name')?.hasError('minlength')">Minimal 3 karakter</mat-error>
+            <mat-error *ngIf="productForm.get('name')?.hasError('maxlength')">Maksimal 200 karakter</mat-error>
+            <mat-error *ngIf="getServerError('name')" class="server-field-error">{{ getServerError('name') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="flex-1">
+            <mat-label>SKU</mat-label>
+            <input matInput formControlName="sku" placeholder="Opsional, Contoh: ASUS-VB-01">
+            <mat-error *ngIf="getServerError('sku')" class="server-field-error">{{ getServerError('sku') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Kategori</mat-label>
+          <mat-select formControlName="categoryId">
+            <mat-option *ngFor="let cat of categories" [value]="cat.id">
+              {{ cat.name }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="productForm.get('categoryId')?.hasError('required')">Kategori wajib dipilih</mat-error>
+          <mat-error *ngIf="getServerError('categoryId')" class="server-field-error">{{ getServerError('categoryId') }}</mat-error>
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="flex-1">
+            <mat-label>Harga</mat-label>
+            <input matInput type="number" formControlName="price" placeholder="Contoh: 10000000">
+            <mat-error *ngIf="productForm.get('price')?.hasError('required')">Harga wajib diisi</mat-error>
+            <mat-error *ngIf="productForm.get('price')?.hasError('min')">Minimal 0.01</mat-error>
+            <mat-error *ngIf="getServerError('price')" class="server-field-error">{{ getServerError('price') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="flex-1">
+            <mat-label>Stok</mat-label>
+            <input matInput type="number" formControlName="stock" placeholder="Contoh: 10">
+            <mat-error *ngIf="productForm.get('stock')?.hasError('required')">Stok wajib diisi</mat-error>
+            <mat-error *ngIf="productForm.get('stock')?.hasError('min')">Minimal 0</mat-error>
+            <mat-error *ngIf="productForm.get('stock')?.hasError('max')">Maksimal 99999</mat-error>
+            <mat-error *ngIf="getServerError('stock')" class="server-field-error">{{ getServerError('stock') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Deskripsi</mat-label>
+          <textarea matInput formControlName="description" rows="4" placeholder="Deskripsi produk..."></textarea>
+          <mat-error *ngIf="productForm.get('description')?.hasError('maxlength')">Maksimal 2000 karakter</mat-error>
+          <mat-error *ngIf="getServerError('description')" class="server-field-error">{{ getServerError('description') }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>URL Gambar</mat-label>
+          <input matInput formControlName="imageUrl" placeholder="Opsional, Contoh: https://example.com/image.jpg">
+          <mat-error *ngIf="getServerError('imageUrl')" class="server-field-error">{{ getServerError('imageUrl') }}</mat-error>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button mat-button type="button" routerLink="/products" [disabled]="isSaving">Batal</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="isSaving">
+            <mat-spinner diameter="20" *ngIf="isSaving"></mat-spinner>
+            <span *ngIf="!isSaving">Simpan</span>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

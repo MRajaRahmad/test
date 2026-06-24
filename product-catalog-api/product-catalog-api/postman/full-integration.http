@@ -1,0 +1,101 @@
+### ========== FULL INTEGRATION TEST SEQUENCE ==========
+
+### SETUP: Cek kesehatan server
+GET http://localhost:8080/api/actuator/health
+
+### ============================================================
+### STEP 1: Buat kategori baru "Kesehatan"
+### ============================================================
+POST http://localhost:8080/api/v1/categories
+Content-Type: application/json
+
+{
+  "name": "Kesehatan",
+  "description": "Produk kesehatan dan perawatan"
+}
+
+### ============================================================
+### STEP 2: Buat 2 produk di kategori baru (id=4)
+### ============================================================
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+  "name": "Vitamin C 1000mg",
+  "sku": "VIT-C-1000",
+  "description": "Suplemen vitamin C untuk imunitas",
+  "price": 85000,
+  "stock": 50,
+  "categoryId": 4
+}
+
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+  "name": "Masker N95",
+  "sku": "MSK-N95",
+  "description": "Masker pelindung N95",
+  "price": 25000,
+  "stock": 100,
+  "categoryId": 4
+}
+
+### ============================================================
+### STEP 3: Search produk baru
+### ============================================================
+GET http://localhost:8080/api/v1/products/search?keyword=vitamin
+Accept: application/json
+
+### ============================================================
+### STEP 4: Update stok (simulasi pembelian)
+### ============================================================
+PATCH http://localhost:8080/api/v1/products/7/stock?delta=5&operation=decrement
+
+### ============================================================
+### STEP 5: Cek dashboard summary
+### ============================================================
+GET http://localhost:8080/api/v1/dashboard/summary
+Accept: application/json
+
+### ============================================================
+### STEP 6: Bulk update status ke INACTIVE
+### ============================================================
+POST http://localhost:8080/api/v1/products/bulk-status
+Content-Type: application/json
+
+{
+  "productIds": [7, 8],
+  "status": "INACTIVE",
+  "reason": "Stok habis"
+}
+
+### ============================================================
+### STEP 7: Filter hanya produk INACTIVE
+### ============================================================
+GET http://localhost:8080/api/v1/products/filter?status=INACTIVE
+Accept: application/json
+
+### ============================================================
+### STEP 8: Hapus kategori (masih ada produk → 422)
+### ============================================================
+DELETE http://localhost:8080/api/v1/categories/4
+
+### ============================================================
+### STEP 9: Bulk delete produk dulu
+### ============================================================
+DELETE http://localhost:8080/api/v1/products/bulk
+Content-Type: application/json
+
+[7, 8]
+
+### ============================================================
+### STEP 10: Sekarang hapus kategori berhasil
+### ============================================================
+DELETE http://localhost:8080/api/v1/categories/4
+
+### ============================================================
+### STEP 11: Verifikasi dashboard setelah semua operasi
+### ============================================================
+GET http://localhost:8080/api/v1/dashboard/summary
+Accept: application/json

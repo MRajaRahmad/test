@@ -1,0 +1,26 @@
+# Root gitignore for full-stack project
+
+# Angular
+product-catalog-frontend/node_modules/
+product-catalog-frontend/.angular/
+product-catalog-frontend/dist/
+
+# Maven / Spring Boot
+**/target/
+**/*.class
+**/*.jar
+**/*.war
+
+# H2 Database file (if created locally)
+*.mv.db
+*.trace.db
+
+# IDE and OS
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+*.iml
+.DS_Store
+Thumbs.db
